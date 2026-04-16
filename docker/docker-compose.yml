@@ -1,0 +1,25 @@
+version: "3.9"
+
+services:
+  multichat-server:
+    build:
+      context: ..               # build từ root project
+      dockerfile: docker/Dockerfile
+    container_name: multichat-server
+    restart: unless-stopped
+    ports:
+      - "8080:8080"             # WebSocket port
+    environment:
+      - PORT=8080               # server đọc biến này
+      - JAVA_OPTS=-Xmx256m
+    healthcheck:
+      test: ["CMD-SHELL", "pgrep -f 'server.jar' || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"

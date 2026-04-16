@@ -1,0 +1,5 @@
+com\multichat\server\ChatRoom.class
+com\multichat\server\Server$1.class
+com\multichat\server\ClientInfo.class
+com\multichat\server\Server.class
+com\multichat\server\RoomManager.class

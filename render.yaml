@@ -1,0 +1,34 @@
+# ═══════════════════════════════════════════════════════════
+#  render.yaml – Cấu hình deploy MultiChat lên Render.com
+#
+#  Hướng dẫn:
+#  1. Push code lên GitHub
+#  2. Vào render.com → New → Blueprint
+#  3. Kết nối GitHub repo → Render tự đọc file này
+#  4. Deploy!
+#
+#  Sau khi deploy:
+#  - URL server: wss://multichat-server.onrender.com
+#  - Client nhập URL này vào LoginFrame
+# ═══════════════════════════════════════════════════════════
+
+services:
+  - type: web
+    name: multichat-server
+    env: docker
+    dockerfilePath: ./docker/Dockerfile
+
+    # Render Free tier – ngủ sau 15 phút không dùng
+    # Nâng lên Starter ($7/tháng) để không ngủ
+    plan: free
+
+    # Render tự động set biến PORT
+    # Server.java đọc: System.getenv("PORT")
+    # KHÔNG cần khai báo PORT ở đây
+
+    # Health check:
+    # Render dùng TCP check cho Docker service.
+    # Server chấp nhận WebSocket connections → port mở → healthy.
+    # Không cần healthCheckPath cho WebSocket server.
+
+    autoDeploy: true   # Tự deploy khi push code mới lên GitHub
