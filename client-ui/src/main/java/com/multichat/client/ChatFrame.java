@@ -47,9 +47,8 @@ public class ChatFrame extends JFrame {
 
         setTitle("MultiChat – " + username);
         setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
-        setSize(900, 650);
-        setLocationRelativeTo(null);
-        setMinimumSize(new Dimension(700, 500));
+        setMinimumSize(new Dimension(900, 600));
+        setExtendedState(JFrame.MAXIMIZED_BOTH); // Mở full màn hình desktop
 
         chatPanel = new JPanel();
         chatPanel.setLayout(new BoxLayout(chatPanel, BoxLayout.Y_AXIS));
@@ -126,7 +125,7 @@ public class ChatFrame extends JFrame {
     private JPanel buildSidebar() {
         JPanel side = new JPanel(new BorderLayout());
         side.setBackground(BG_SIDEBAR);
-        side.setPreferredSize(new Dimension(220, 0));
+        side.setPreferredSize(new Dimension(260, 0));
 
         JLabel title = new JLabel("  Phòng Chat");
         title.setFont(new Font("Segoe UI", Font.BOLD, 13));

@@ -29,9 +29,8 @@ public class AdminLoginFrame extends JFrame {
     public AdminLoginFrame() {
         setTitle("MultiChat Admin – Đăng nhập");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(420, 400);
-        setLocationRelativeTo(null);
-        setResizable(false);
+        setMinimumSize(new Dimension(500, 500));
+        setExtendedState(JFrame.MAXIMIZED_BOTH); // Full màn hình desktop
 
         JPanel bg = new JPanel(new GridBagLayout());
         bg.setBackground(BG_DARK);
@@ -39,19 +38,20 @@ public class AdminLoginFrame extends JFrame {
         JPanel card = new JPanel();
         card.setLayout(new BoxLayout(card, BoxLayout.Y_AXIS));
         card.setBackground(BG_CARD);
-        card.setBorder(new EmptyBorder(36, 40, 36, 40));
+        card.setBorder(new EmptyBorder(48, 56, 48, 56));
+        card.setMaximumSize(new Dimension(520, 680));
 
         JLabel logo = new JLabel("⚙", SwingConstants.CENTER);
-        logo.setFont(new Font("Segoe UI", Font.PLAIN, 52));
+        logo.setFont(new Font("Segoe UI", Font.PLAIN, 72));
         logo.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         JLabel title = new JLabel("Admin Panel", SwingConstants.CENTER);
-        title.setFont(new Font("Segoe UI", Font.BOLD, 24));
+        title.setFont(new Font("Segoe UI", Font.BOLD, 36));
         title.setForeground(ACCENT);
         title.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         JLabel subtitle = new JLabel("WebSocket Edition", SwingConstants.CENTER);
-        subtitle.setFont(new Font("Segoe UI", Font.PLAIN, 11));
+        subtitle.setFont(new Font("Segoe UI", Font.PLAIN, 14));
         subtitle.setForeground(new Color(180, 100, 0));
         subtitle.setAlignmentX(Component.CENTER_ALIGNMENT);
 
@@ -166,21 +166,21 @@ public class AdminLoginFrame extends JFrame {
 
     private JTextField createField(String hint) {
         JTextField f = new JTextField();
-        f.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        f.setFont(new Font("Segoe UI", Font.PLAIN, 15));
         f.setBackground(new Color(18, 20, 36));
         f.setForeground(TEXT_MAIN);
         f.setCaretColor(TEXT_MAIN);
         f.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(new Color(60, 60, 90), 1, true),
-                new EmptyBorder(9, 12, 9, 12)));
+                new EmptyBorder(12, 14, 12, 14)));
         f.setAlignmentX(Component.CENTER_ALIGNMENT);
-        f.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
+        f.setMaximumSize(new Dimension(Integer.MAX_VALUE, 50));
         return f;
     }
 
     private JLabel makeLabel(String text) {
         JLabel l = new JLabel(text);
-        l.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        l.setFont(new Font("Segoe UI", Font.PLAIN, 14));
         l.setForeground(TEXT_HINT);
         l.setAlignmentX(Component.LEFT_ALIGNMENT);
         return l;
@@ -190,12 +190,12 @@ public class AdminLoginFrame extends JFrame {
         JButton btn = new JButton(text);
         btn.setBackground(ACCENT);
         btn.setForeground(Color.WHITE);
-        btn.setFont(new Font("Segoe UI", Font.BOLD, 14));
-        btn.setBorder(new EmptyBorder(12, 0, 12, 0));
+        btn.setFont(new Font("Segoe UI", Font.BOLD, 16));
+        btn.setBorder(new EmptyBorder(14, 0, 14, 0));
         btn.setFocusPainted(false);
         btn.setOpaque(true);
         btn.setAlignmentX(Component.CENTER_ALIGNMENT);
-        btn.setMaximumSize(new Dimension(Integer.MAX_VALUE, 46));
+        btn.setMaximumSize(new Dimension(Integer.MAX_VALUE, 54));
         btn.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         return btn;
     }

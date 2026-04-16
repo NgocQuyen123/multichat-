@@ -47,9 +47,8 @@ public class AdminDashboard extends JFrame {
 
         setTitle("MultiChat Admin – " + adminName);
         setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
-        setSize(1100, 720);
-        setLocationRelativeTo(null);
-        setMinimumSize(new Dimension(900, 600));
+        setMinimumSize(new Dimension(1000, 650));
+        setExtendedState(JFrame.MAXIMIZED_BOTH); // Full màn hình desktop
         getContentPane().setBackground(BG_DARK);
 
         statUsersLabel  = makeStatNum("0");
