@@ -1,6 +1,7 @@
 package com.multichat.server;
 
 import com.multichat.common.RoomInfo;
+import com.multichat.common.RoomAccessType;
 
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
@@ -12,11 +13,11 @@ public class RoomManager {
 
     private final Map<String, ChatRoom> rooms = new ConcurrentHashMap<>();
 
-    public ChatRoom createRoom(String roomName, String createdBy) {
+    public ChatRoom createRoom(String roomName, String createdBy, RoomAccessType accessType) {
         String roomId = UUID.randomUUID().toString().replace("-", "").substring(0, 8).toUpperCase();
-        ChatRoom room = new ChatRoom(roomId, roomName, createdBy);
+        ChatRoom room = new ChatRoom(roomId, roomName, createdBy, accessType);
         rooms.put(roomId, room);
-        System.out.println("[ROOM] Tạo phòng: " + roomName + " (ID=" + roomId + ") by " + createdBy);
+        System.out.println("[ROOM] Tạo phòng: " + roomName + " (ID=" + roomId + ", access=" + accessType + ") by " + createdBy);
         return room;
     }
 

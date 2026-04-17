@@ -1,5 +1,11 @@
 com\multichat\server\ChatRoom.class
+com\multichat\server\handler\AuthHandler.class
 com\multichat\server\Server$1.class
 com\multichat\server\ClientInfo.class
-com\multichat\server\Server.class
+com\multichat\server\BroadcastService.class
 com\multichat\server\RoomManager.class
+com\multichat\server\handler\ChatHandler.class
+com\multichat\server\Server.class
+com\multichat\server\handler\RoomHandler.class
+com\multichat\server\handler\AdminHandler.class
+com\multichat\server\ServerContext.class

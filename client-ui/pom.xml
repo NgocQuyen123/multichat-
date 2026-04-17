@@ -38,6 +38,9 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-assembly-plugin</artifactId>
+                <configuration>
+                    <outputDirectory>${project.basedir}/../dist</outputDirectory>
+                </configuration>
             </plugin>
         </plugins>
     </build>

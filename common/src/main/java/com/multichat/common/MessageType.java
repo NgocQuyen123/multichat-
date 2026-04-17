@@ -23,6 +23,9 @@ public enum MessageType {
     LEAVE_ROOM,         // Client → Server: rời phòng
     ROOM_JOINED,        // Server → Client: xác nhận vào phòng thành công (data = RoomInfo)
     ROOM_LIST_UPDATE,   // Server → All: cập nhật danh sách phòng (data = List<RoomInfo>)
+    JOIN_ROOM_PENDING,  // Server → Client: yêu cầu vào phòng đã được gửi và đang chờ duyệt
+    APPROVE_JOIN_REQUEST, // Admin → Server: duyệt yêu cầu vào phòng
+    REJECT_JOIN_REQUEST,  // Admin → Server: từ chối yêu cầu vào phòng
 
     // ── File / Ảnh ────────────────────────────────────────
     SEND_FILE,       // Client ↔ Server ↔ Client: gửi file/ảnh (data = FileData)

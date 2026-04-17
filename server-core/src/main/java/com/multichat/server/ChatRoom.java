@@ -1,6 +1,7 @@
 package com.multichat.server;
 
 import com.multichat.common.RoomInfo;
+import com.multichat.common.RoomAccessType;
 import org.java_websocket.WebSocket;
 
 import java.util.*;
@@ -18,15 +19,17 @@ public class ChatRoom {
     private final String roomName;
     private final String createdBy;
     private final long   createdAt;
+    private final RoomAccessType accessType;
 
     /** Map username → WebSocket connection */
     private final Map<String, WebSocket> members = new ConcurrentHashMap<>();
 
-    public ChatRoom(String roomId, String roomName, String createdBy) {
+    public ChatRoom(String roomId, String roomName, String createdBy, RoomAccessType accessType) {
         this.roomId    = roomId;
         this.roomName  = roomName;
         this.createdBy = createdBy;
         this.createdAt = System.currentTimeMillis();
+        this.accessType = (accessType != null) ? accessType : RoomAccessType.DIRECT;
     }
 
     // ── Quản lý thành viên ─────────────────────────────────
@@ -79,6 +82,7 @@ public class ChatRoom {
 
     public RoomInfo toRoomInfo() {
         RoomInfo info = new RoomInfo(roomId, roomName, createdBy);
+        info.setAccessType(accessType);
         info.setUsers(getUsernames());
         return info;
     }
@@ -89,6 +93,7 @@ public class ChatRoom {
     public String  getRoomName()    { return roomName; }
     public String  getCreatedBy()   { return createdBy; }
     public long    getCreatedAt()   { return createdAt; }
+    public RoomAccessType getAccessType() { return accessType; }
     public int     getMemberCount() { return members.size(); }
     public boolean isEmpty()        { return members.isEmpty(); }
 }

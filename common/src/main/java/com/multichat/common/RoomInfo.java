@@ -14,6 +14,7 @@ public class RoomInfo {
     private String       roomName;
     private String       createdBy;
     private long         createdAt;
+    private RoomAccessType accessType = RoomAccessType.DIRECT;
     private List<String> users = new ArrayList<>();
 
     public RoomInfo() {}
@@ -33,6 +34,10 @@ public class RoomInfo {
 
     public String       getCreatedBy()                 { return createdBy; }
     public long         getCreatedAt()                 { return createdAt; }
+    public RoomAccessType getAccessType()              { return accessType; }
+    public void           setAccessType(RoomAccessType accessType) {
+        this.accessType = (accessType != null) ? accessType : RoomAccessType.DIRECT;
+    }
 
     public List<String> getUsers()                     { return new ArrayList<>(users); }
     public void         setUsers(List<String> users)   { this.users = new ArrayList<>(users); }
